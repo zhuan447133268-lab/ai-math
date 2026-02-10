@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI 讲解：100 以内加法与减法</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>100 以内加减法（逐步讲解）</h1>
+
+    <section class="card">
+      <h2>两位数加两位数</h2>
+      <div class="examples">
+        <button data-a="34" data-b="25" class="example">34 + 25（不进位）</button>
+        <button data-a="34" data-b="28" class="example">34 + 28（进位）</button>
+        <button data-a="17" data-b="13" class="example">17 + 13（进位）</button>
+        <button data-a="23" data-b="41" class="example">23 + 41（不进位）</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>两位数减两位数</h2>
+      <div class="examples">
+        <button data-a="58" data-b="23" class="example sub">58 - 23（不退位）</button>
+        <button data-a="58" data-b="29" class="example sub">58 - 29（退位）</button>
+        <button data-a="74" data-b="36" class="example sub">74 - 36（退位）</button>
+        <button data-a="62" data-b="31" class="example sub">62 - 31（不退位）</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>连加 / 连减 / 混合运算</h2>
+      <div class="examples">
+        <button data-expr="25+36-18" class="example expr">25 + 36 - 18</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>自定义算式（支持 + 和 -，从左向右计算）</h2>
+      <div class="custom">
+        <input id="exprInput" placeholder="例如：25+36-18" />
+        <button id="runExpr">讲解并计算</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>逐步讲解</h2>
+      <div id="visualDemo" class="visualDemo" style="display:none;">
+        <!-- 动态插入数字演示 -->
+      </div>
+      <div id="output" class="output">请先选择一个示例或输入算式。</div>
+      <div class="controls">
+        <button id="speakBtn" title="使用语音播放讲解">🔊 语音播报</button>
+        <button id="exportBtn" title="导出为文本">📥 导出讲解</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>自动生成练习题</h2>
+      <div class="practice-controls">
+        <label>题目类型：
+          <select id="prType">
+            <option value="add">两位加法</option>
+            <option value="sub">两位减法</option>
+            <option value="mix">混合运算</option>
+          </select>
+        </label>
+        <label>题目数量：
+          <input id="prCount" type="number" value="5" min="1" max="20" />
+        </label>
+        <button id="generateBtn">生成题目</button>
+      </div>
+      <div id="practiceOutput" class="output">点击"生成题目"开始练习。</div>
+      <button id="downloadBtn" style="display:none">📥 下载题目</button>
+    </section>
+
+    <footer>
+      <p>适合小学练习：两位数内加减（含进位/退位与多项混合运算）。</p>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
